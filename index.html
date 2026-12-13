@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio</title>
+<meta name="description" content="Developer portfolio built live from a GitHub profile.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f6; --fg:#101a33; --mut:#5d6882; --line:#d3d9e6; --acc:#2b4cff; --accfg:#fff;
+  --h0:#e0e5f0; --h1:#b9c4ff; --h2:#8296ff; --h3:#4c66ff; --h4:#1d34c4;
+  --serif:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0b1226; --fg:#e8ecfa; --mut:#93a0c2; --line:#222c4a; --acc:#8ea0ff; --accfg:#0b1226;
+  --h0:#141d38; --h1:#26357a; --h2:#3a50c4; --h3:#6a82ff; --h4:#b4c1ff;
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1.0625rem/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.5rem}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0;gap:1rem;flex-wrap:wrap}
+header.top b{font:800 1.1rem var(--serif)}
+nav a{margin-left:1.25rem;text-decoration:none;color:var(--mut);font-weight:500}
+nav a:hover{color:var(--fg)}
+.hero{padding:clamp(2.5rem,8vw,6rem) 0 2rem}
+.hero h1{font:800 clamp(3rem,11vw,8rem)/.92 var(--serif);letter-spacing:-.04em;margin:0 0 1.5rem;overflow-wrap:anywhere}
+.hero p{max-width:36rem;font-size:1.25rem;color:var(--mut);margin:0 0 1.5rem}
+.facts{display:flex;gap:1.75rem;flex-wrap:wrap;margin:0 0 2rem;padding:0;list-style:none}
+.facts li b{display:block;font:800 1.9rem/1 var(--serif)}
+.facts li span{color:var(--mut);font-size:.95rem}
+.btn{display:inline-block;background:var(--acc);color:var(--accfg);padding:.75rem 1.25rem;border-radius:.5rem;font-weight:600;text-decoration:none;border:0;font:600 1rem var(--sans);cursor:pointer}
+.btn.alt{background:transparent;color:var(--fg);border:1.5px solid var(--line);margin-left:.5rem}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:4px;margin:2.5rem 0 .5rem}
+.heat i{aspect-ratio:1;border-radius:3px;background:var(--h0);min-width:0}
+.heat i.l1{background:var(--h1)}.heat i.l2{background:var(--h2)}.heat i.l3{background:var(--h3)}.heat i.l4{background:var(--h4)}
+.heat i.x{background:transparent}
+.cap{color:var(--mut);font-size:.9rem;margin:0}
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+section h2{font:800 clamp(1.75rem,4vw,2.5rem)/1.1 var(--serif);letter-spacing:-.02em;margin:0 0 1.75rem}
+.about{display:grid;grid-template-columns:auto 1fr;gap:1.75rem;align-items:start}
+.about img{width:7.5rem;height:7.5rem;border-radius:50%;object-fit:cover;background:var(--h0)}
+.about p{margin:0 0 .75rem;max-width:40rem}
+.projects{list-style:none;margin:0;padding:0}
+.projects li{border-top:1px solid var(--line)}
+.projects li:last-child{border-bottom:1px solid var(--line)}
+.projects a{display:grid;grid-template-columns:1fr auto;gap:.25rem 1.5rem;padding:1.25rem .25rem;text-decoration:none;transition:background .15s}
+.projects a:hover{background:var(--h0)}
+.projects h3{font:800 1.4rem/1.2 var(--serif);margin:0}
+.projects p{grid-column:1;margin:0;color:var(--mut)}
+.projects .meta{grid-column:2;grid-row:1/3;text-align:right;color:var(--mut);font-size:.95rem;align-self:center}
+.projects .meta b{display:block;color:var(--fg);font-weight:600}
+.skills{display:flex;flex-wrap:wrap;gap:.6rem;padding:0;margin:0;list-style:none}
+.skills li{border:1.5px solid var(--line);border-radius:999px;padding:.35rem .95rem;font-weight:500}
+.skills li small{color:var(--mut);margin-left:.4rem}
+form{display:grid;gap:.9rem;max-width:34rem}
+label{display:grid;gap:.3rem;font-weight:500}
+input,textarea{font:inherit;color:inherit;background:transparent;border:1.5px solid var(--line);border-radius:.5rem;padding:.65rem .8rem}
+textarea{min-height:8rem;resize:vertical}
+footer{padding:2rem 0 3rem;color:var(--mut);border-top:1px solid var(--line);font-size:.95rem}
+.msg{padding:2rem 0;color:var(--mut)}
+.pick{display:flex;gap:.5rem;flex-wrap:wrap;max-width:30rem}
+.pick input{flex:1;min-width:12rem}
+@media (max-width:40rem){.about{grid-template-columns:1fr}.projects a{grid-template-columns:1fr}.projects .meta{grid-column:1;grid-row:auto;text-align:left}nav a{margin:0 1rem 0 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><b id="brand">Portfolio</b>
+    <nav aria-label="Sections"><a href="#work">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+  </header>
+  <main id="app"><p class="msg">Loading from GitHub…</p></main>
+  <footer id="foot"></footer>
+</div>
+
+<script>
+/* ---- Edit these, or leave blank to use ?user=yourname in the URL ---- */
+const CONFIG = {
+  username: "",          // your GitHub username
+  displayName: "",       // optional; defaults to your GitHub name
+  tagline: "",           // optional; defaults to your GitHub bio
+  email: "",             // optional; enables the contact form
+  website: "",           // optional; defaults to your GitHub blog field
+  hideRepos: [],         // repo names to leave out
+  maxProjects: 8
+};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const api = async p => { const r = await fetch("https://api.github.com" + p); if (!r.ok) throw new Error(r.status); return r.json(); };
+const user = new URLSearchParams(location.search).get("user") || CONFIG.username;
+
+function askUser(note){
+  $("#app").innerHTML = `<div class="hero"><h1>Whose work is this?</h1>
+    <p>${esc(note || "Enter a GitHub username to build the portfolio.")}</p>
+    <form class="pick" id="pick"><input name="u" placeholder="GitHub username" aria-label="GitHub username" required>
+    <button class="btn">Build portfolio</button></form></div>`;
+  $("#pick").onsubmit = e => { e.preventDefault(); location.search = "?user=" + encodeURIComponent(e.target.u.value.trim()); };
+}
+
+function heatmap(events){
+  const counts = {}, DAY = 864e5, today = new Date(); today.setUTCHours(0,0,0,0);
+  events.forEach(ev => { const d = ev.created_at.slice(0,10); counts[d] = (counts[d]||0) + 1; });
+  const weeks = 13, start = new Date(today - (weeks*7-1)*DAY);
+  start.setTime(start.getTime() - start.getUTCDay()*DAY);
+  let html = "", total = 0, active = 0;
+  for (let i = 0; i < weeks*7+7; i++){
+    const d = new Date(start.getTime() + i*DAY);
+    if (d > today){ html += '<i class="x"></i>'; continue; }
+    const n = counts[d.toISOString().slice(0,10)] || 0;
+    total += n; if (n) active++;
+    const l = n === 0 ? 0 : n < 2 ? 1 : n < 4 ? 2 : n < 7 ? 3 : 4;
+    html += `<i class="${l ? "l"+l : ""}" title="${d.toISOString().slice(0,10)}: ${n} public event${n===1?"":"s"}"></i>`;
+  }
+  return { html: html.replace(/(<i class="x"><\/i>)+$/, m => m), total, active, weeks: weeks+1 };
+}
+
+async function main(){
+  if (!user) return askUser();
+  let u, repos, events = [];
+  try {
+    [u, repos] = await Promise.all([api(`/users/${user}`), api(`/users/${user}/repos?per_page=100&sort=pushed`)]);
+  } catch(e){
+    return askUser(e.message === "404" ? `No GitHub user named “${user}”. Check the spelling.` :
+      "GitHub’s API limit was reached or the request failed. Wait a few minutes and reload.");
+  }
+  try { for (let p = 1; p <= 3; p++){ const e = await api(`/users/${user}/events/public?per_page=100&page=${p}`); events = events.concat(e); if (e.length < 100) break; } } catch(e){}
+
+  const name = CONFIG.displayName || u.name || u.login;
+  const bio = CONFIG.tagline || u.bio || "";
+  const site = CONFIG.website || u.blog || "";
+  const siteUrl = site && !/^https?:/.test(site) ? "https://" + site : site;
+  const own = repos.filter(r => !r.fork && !CONFIG.hideRepos.includes(r.name));
+  const top = [...own].sort((a,b) => (b.stargazers_count - a.stargazers_count) || (new Date(b.pushed_at) - new Date(a.pushed_at))).slice(0, CONFIG.maxProjects);
+  const langs = {}; own.forEach(r => { if (r.language) langs[r.language] = (langs[r.language]||0) + 1; });
+  const langList = Object.entries(langs).sort((a,b) => b[1]-a[1]);
+  const stars = own.reduce((s,r) => s + r.stargazers_count, 0);
+  const hm = heatmap(events);
+  document.title = `${name} · Portfolio`;
+  $("#brand").textContent = name;
+
+  $("#app").innerHTML = `
+  <div class="hero">
+    <h1>${esc(name)}</h1>
+    ${bio ? `<p>${esc(bio)}</p>` : ""}
+    <ul class="facts">
+      <li><b>${own.length}</b><span>public repositories</span></li>
+      <li><b>${langList.length}</b><span>languages</span></li>
+      <li><b>${stars}</b><span>stars earned</span></li>
+      <li><b>${u.followers}</b><span>followers</span></li>
+    </ul>
+    <a class="btn" href="#work">See the work</a><a class="btn alt" href="${esc(u.html_url)}">GitHub profile</a>
+    <div class="heat" role="img" aria-label="Public GitHub activity over the last 13 weeks" style="grid-template-columns:repeat(${hm.weeks},1fr)">${hm.html}</div>
+    <p class="cap">${hm.total} public events on ${hm.active} days in the last 13 weeks. Darker squares mean busier days.</p>
+  </div>
+
+  <section id="work"><h2>Projects</h2>
+    ${top.length ? `<ul class="projects">${top.map(r => `<li><a href="${esc(r.homepage && /^https?:/.test(r.homepage) ? r.homepage : r.html_url)}">
+      <h3>${esc(r.name.replace(/[-_]/g," "))}</h3>
+      <p>${esc(r.description || "No description yet.")}</p>
+      <div class="meta"><b>${esc(r.language || "Mixed")}</b>${r.stargazers_count ? r.stargazers_count + " stars · " : ""}updated ${new Date(r.pushed_at).toLocaleDateString(undefined,{month:"short",year:"numeric"})}</div>
+    </a></li>`).join("")}</ul>` : `<p class="msg">No public repositories yet.</p>`}
+  </section>
+
+  <section id="about"><h2>About</h2>
+    <div class="about"><img src="${esc(u.avatar_url)}&s=240" alt="${esc(name)}’s GitHub profile picture" width="120" height="120">
+      <div>${bio ? `<p>${esc(bio)}</p>` : ""}
+      <p>${[u.company && "Works at " + esc(u.company), u.location && "Based in " + esc(u.location), `On GitHub since ${new Date(u.created_at).getFullYear()}`].filter(Boolean).join(". ")}.</p>
+      ${siteUrl ? `<p><a href="${esc(siteUrl)}">${esc(site)}</a></p>` : ""}</div></div>
+  </section>
+
+  <section id="skills"><h2>Skills</h2>
+    ${langList.length ? `<ul class="skills">${langList.map(([l,n]) => `<li>${esc(l)}<small>${n} repo${n===1?"":"s"}</small></li>`).join("")}</ul>` : `<p class="msg">Languages appear once there are public repositories.</p>`}
+  </section>
+
+  <section id="contact"><h2>Contact</h2>
+    ${CONFIG.email ? `<form id="cf"><label>Name<input name="n" required autocomplete="name"></label>
+      <label>Your email<input name="e" type="email" required autocomplete="email"></label>
+      <label>Message<textarea name="m" required></textarea></label>
+      <div><button class="btn">Send message</button></div></form>`
+      : `<p>Message ${esc(name)} through <a href="${esc(u.html_url)}">GitHub</a>${siteUrl ? ` or <a href="${esc(siteUrl)}">their website</a>` : ""}.</p>`}
+  </section>`;
+
+  const cf = $("#cf");
+  if (cf) cf.onsubmit = e => {
+    e.preventDefault();
+    const f = e.target, body = `${f.m.value}\n\nFrom: ${f.n.value} <${f.e.value}>`;
+    location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Portfolio message from " + f.n.value)}&body=${encodeURIComponent(body)}`;
+  };
+  $("#foot").innerHTML = `© ${new Date().getFullYear()} ${esc(name)}. Data comes live from <a href="${esc(u.html_url)}">github.com/${esc(u.login)}</a>.`;
+}
+main();
+</script>
+</body>
+</html>
